@@ -1,0 +1,18 @@
+{
+  "name": "advanced-javascript",
+  "version": "1.0.0",
+  "description": "Code-along notes and exercises for Advanced JavaScript topics (prototypes, ES6+, iterators/generators, modules)",
+  "type": "module",
+  "main": "modern-syntax.js",
+  "scripts": {
+    "test": "node --test",
+    "start": "node prototypes.js && node modern-syntax.js && node iterators-generators.js && node modules/app.js",
+    "check": "node --check prototypes.js && node --check modern-syntax.js && node --check iterators-generators.js && node --check modules/math.js && node --check modules/app.js",
+    "prototypes": "node prototypes.js",
+    "syntax": "node modern-syntax.js",
+    "iterators": "node iterators-generators.js",
+    "app": "node modules/app.js"
+  },
+  "author": "student",
+  "license": "MIT"
+}
