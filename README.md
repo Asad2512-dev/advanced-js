@@ -1,268 +1,240 @@
-# Advanced JavaScript - Code Along Notes
+# Advanced JavaScript
 
-These are my notes and exercises from working through some advanced JavaScript topics: prototypes, ES6+ syntax, iterators/generators, and modules. Each concept has its own file so I can run them separately and mess around with the code.
+![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)
 
-## Project structure
+This project is a small set of code-along notes for common JavaScript concepts that show up once you move past the basics. I used it to practice how prototypes work, how modern syntax shortens everyday code, how iterators and generators behave, and how ES Modules compare with CommonJS in Node.js.
+
+## Learning Objectives
+
+This project demonstrates:
+
+- Prototype Chain
+- Constructor Functions
+- Object.create()
+- Prototype Inheritance
+- ES6+ Features
+- Object Destructuring
+- Array Destructuring
+- Nested Destructuring
+- Spread Operator
+- Rest Parameters
+- Optional Chaining
+- Nullish Coalescing
+- Template Literals
+- Arrow Functions
+- Iterators
+- Generators
+- ES Modules
+- CommonJS comparison
+
+## Project Structure
 
 ```text
-advanced-javascript/
-│
+advanced-js/
 ├── README.md
 ├── package.json
 ├── prototypes.js
 ├── modern-syntax.js
 ├── iterators-generators.js
-└── modules/
-    ├── math.js
-    └── app.js
+├── modules/
+│   ├── app.js
+│   └── math.js
 └── tests/
-    ├── prototypes.test.js
-    ├── modern-syntax.test.js
     ├── iterators-generators.test.js
-    └── math.test.js
+    ├── math.test.js
+    ├── modern-syntax.test.js
+    └── prototypes.test.js
 ```
 
-## How to run this project
+## Prerequisites
 
-You need Node.js installed (v14+ is fine since we're using ES modules).
+- Node.js 18+ or the current LTS release
+- npm
+
+## Installation
 
 ```bash
-# clone/download the project, then cd into it
-cd advanced-javascript
+git clone https://github.com/Asad2512-dev/advanced-js.git
+cd advanced-js
+npm install
+```
 
-# no dependencies to install, this is all vanilla JS
+This project uses only Node.js built-in features, so no additional packages are required.
 
-# run the checks and tests
-npm test
-npm run check
+## Running the Project
+
+```bash
 npm start
+```
 
-# run each file individually:
+The `start` script runs every demo in sequence:
+
+- `prototypes.js` demonstrates constructor functions, prototype methods, `Object.create()`, property lookup, and `hasOwnProperty()`.
+- `modern-syntax.js` demonstrates destructuring, spread, rest, optional chaining, nullish coalescing, template literals, and arrow functions.
+- `iterators-generators.js` demonstrates custom iterators, `next()`, generator functions, `yield`, and `for...of`.
+- `modules/app.js` demonstrates ES Module imports from `modules/math.js`.
+
+You can also run the files individually if you want to focus on one topic at a time:
+
+```bash
 node prototypes.js
 node modern-syntax.js
 node iterators-generators.js
 node modules/app.js
 ```
 
-(Or use the npm scripts: `npm run prototypes`, `npm run syntax`, `npm run iterators`, `npm run app`, `npm test`, `npm run check`, `npm start`)
+## Running Tests
 
----
-
-## 1. Prototypes
-
-### What is a prototype?
-
-Every object in JavaScript has a hidden link to another object called its **prototype**. When you try to access a property or method on an object, JS first checks if the object has it directly. If not, it looks at the object's prototype. If it's not there either, it keeps going up... and up... until it either finds the property or hits `null` (the end of the chain).
-
-This chain of "look here, then look up, then look up again" is called the **prototype chain**.
-
-### Why does JS use prototypes?
-
-JavaScript doesn't have "classical" inheritance like Java or C++ under the hood (even though the `class` keyword looks like it does - that's just syntax sugar). Instead, objects inherit directly from other objects. This is called **prototypal inheritance**.
-
-The big benefit: shared methods only need to exist ONCE in memory, on the prototype, instead of being copied onto every single instance.
-
-```js
-function Animal(name) {
-  this.name = name;
-}
-
-// This method lives once, on Animal.prototype
-Animal.prototype.speak = function () {
-  console.log(`${this.name} makes a sound`);
-};
-
-const dog = new Animal("Rex");
-dog.speak(); // Rex makes a sound
+```bash
+npm test
 ```
 
-Expected output:
+The test suite uses Node's built-in test runner. It checks the exported functions, prototype relationships, iterator completion behavior, generator completion behavior, optional chaining edge cases, rest parameters with empty input, and the math module's divide-by-zero handling.
 
-```
-Rex makes a sound
-```
+## Syntax Validation
 
-### The chain in action
-
-```js
-console.log(Object.getPrototypeOf(dog) === Animal.prototype); // true
-console.log(dog.hasOwnProperty("name"));  // true  - set directly on the instance
-console.log(dog.hasOwnProperty("speak")); // false - inherited from the prototype
+```bash
+npm run check
 ```
 
-See `prototypes.js` for the full walkthrough, including `Object.create()` and manually building an inheritance chain between two constructor functions.
+This command runs `node --check` on the executable source files. It is useful because it catches syntax problems quickly without running the demos, which makes it easier to spot broken edits before they turn into runtime errors.
 
----
+## Project Walkthrough
 
-## 2. ES6+ Syntax
+### `prototypes.js`
 
-### Destructuring
+This file is about how JavaScript objects inherit behavior. It starts with constructor functions, which are the older pre-class way to build repeated objects. Shared behavior is added with prototype methods so every instance can use the same function.
 
-Pulls values out of arrays/objects into their own variables, so you don't have to write `obj.property` repeatedly.
+It also uses `Object.create()` to build an object with another object as its prototype. That makes the property lookup path easy to see: JavaScript checks the object first, then walks up the prototype chain until it finds the property or reaches `null`.
 
-```js
-const user = { name: "Ali", age: 22 };
-const { name, age } = user;
-console.log(name, age); // Ali 22
-```
+The examples also use `hasOwnProperty()` so it is clear which values belong directly to the object and which values are inherited.
 
-### Spread vs Rest
+### `modern-syntax.js`
 
-These use the exact same `...` syntax but do opposite things:
+This file collects several ES6+ features that make everyday code shorter and clearer. Object destructuring pulls values out of an object, and nested destructuring reaches into nested objects and arrays in one step. Array destructuring does the same for arrays.
 
-- **Spread** expands an array/object into individual items.
-- **Rest** collects multiple items into one array.
+Spread syntax is used to combine arrays and copy objects with overrides. Rest parameters collect any extra function arguments into an array, which also makes it easy to handle empty input safely. Optional chaining keeps missing nested properties from throwing errors, and nullish coalescing shows the difference between valid empty values like `0` and truly missing values like `null` or `undefined`.
 
-```js
-// spread - expanding
-const combined = [...[1, 2], ...[3, 4]];
-console.log(combined); // [1, 2, 3, 4]
+The file also includes template literals and arrow functions so the README matches the code actually in the repository.
 
-// rest - collecting
-function sum(...nums) {
-  return nums.reduce((a, b) => a + b, 0);
-}
-console.log(sum(1, 2, 3)); // 6
-```
+### `iterators-generators.js`
 
-### Optional chaining (`?.`)
+This file compares a custom iterator with a generator-based solution. The custom iterator uses `Symbol.iterator` to make an object work with `for...of`. Its `next()` method returns the `{ value, done }` shape that JavaScript expects.
 
-Prevents crashes when reading a property that might not exist.
+The generator examples use `function*` and `yield` to pause and resume execution. That keeps the range logic much smaller while still producing values one at a time. The file also shows how generators are iterable by default, so they work directly inside `for...of` loops.
 
-```js
-const user = { profile: { name: "Ali" } };
-console.log(user.profile?.name);   // Ali
-console.log(user.settings?.theme); // undefined, no error thrown
-```
+### `modules/math.js`
 
-### Nullish coalescing (`??`)
+This file exports a small set of math helpers using ES Module syntax. The named exports are `pi`, `add`, `subtract`, `multiply`, and `divide`.
 
-Like `||`, but only falls back on `null`/`undefined` - not on other falsy values like `0` or `""`.
+### `modules/app.js`
 
-```js
-console.log(0 || 5);  // 5  (probably not what you want)
-console.log(0 ?? 5);  // 0  (correct if 0 is a valid value)
-```
+This file imports the math helpers and runs them in a small demo. It shows named imports, uses the exported `pi` value in a calculation, and demonstrates the divide-by-zero error handling from `math.js`.
 
-See `modern-syntax.js` for all of these plus template literals, arrow functions, and default parameters.
+## ES Modules vs CommonJS
 
----
-
-## 3. Iterators
-
-An iterator is any object with a `.next()` method that returns `{ value, done }`. Objects become "iterable" (usable in `for...of`) by implementing `[Symbol.iterator]`.
-
-```js
-const range = {
-  from: 1,
-  to: 3,
-  [Symbol.iterator]() {
-    let current = this.from;
-    const last = this.to;
-    return {
-      next() {
-        return current <= last
-          ? { value: current++, done: false }
-          : { value: undefined, done: true };
-      },
-    };
-  },
-};
-
-for (const n of range) console.log(n);
-```
-
-Expected output:
-
-```
-1
-2
-3
-```
-
----
-
-## 4. Generators
-
-Generators (`function*`) are a shortcut for writing iterators. Instead of manually managing state, you use `yield` to pause and resume execution.
-
-```js
-function* countUp() {
-  yield 1;
-  yield 2;
-  yield 3;
-}
-
-for (const num of countUp()) {
-  console.log(num);
-}
-```
-
-Expected output:
-
-```
-1
-2
-3
-```
-
-**Iterator vs Generator:** an iterator requires you to manually build the `{ next() {...} }` object and track state yourself. A generator does that work for you automatically - you just write what looks like normal sequential code with `yield` statements. See `iterators-generators.js` for a side-by-side comparison.
-
----
-
-## 5. ES Modules vs CommonJS
-
-There are two module systems in JavaScript/Node:
-
-| | ES Modules (`import`/`export`) | CommonJS (`require`/`module.exports`) |
+| Topic | ES Modules | CommonJS |
 |---|---|---|
-| Syntax | `import x from './file.js'` | `const x = require('./file.js')` |
-| Loading | Static, resolved at compile time | Dynamic, resolved at runtime |
-| Where used | Browsers natively, modern Node (`"type": "module"`) | Older Node.js projects by default |
-| File extension needed | Yes, e.g. `./math.js` | Not required, e.g. `require('./math')` |
-| Top-level `await` | Supported | Not supported |
+| Syntax | `import` / `export` | `require()` / `module.exports` |
+| Loading behavior | Static and analyzed before execution | Dynamic at runtime |
+| Browser support | Native support in modern browsers | Not native |
+| Node.js support | Supported in modern Node.js with `"type": "module"` | Supported by default in older and current Node.js projects |
+| Tree shaking | Better support because imports are static | Limited |
+| Typical usage | Modern front-end code and newer Node.js projects | Older Node.js codebases and scripts |
 
-Example (ES Modules, what we use in this project):
+This repository uses ES Modules because `package.json` sets `"type": "module"`. The README examples use `import` and `export`, while the CommonJS examples are included only for comparison.
 
-```js
-// math.js
-export function add(a, b) {
-  return a + b;
-}
+## Key Concepts Learned
 
-// app.js
-import { add } from "./math.js";
-console.log(add(2, 3)); // 5
+The main thing this project taught me is that JavaScript is very flexible, but the syntax only makes sense when you understand what the language is doing underneath. Prototypes explain how objects share methods. Destructuring, spread, rest, and optional chaining make common data work easier to read. Iterators and generators show how JavaScript can produce values one at a time. Modules tie everything together by showing how code can be split into small, reusable files.
+
+## Sample Output
+
+Running `npm start` prints output similar to this:
+
+```text
+Dog says Woof
+Cat says Meow
+true
+Rex says Woof
+Rex fetches the ball!
+I am a bird
+true
+true
+true
+true
+false
+false
+Ali 22
+Multan
+red green
+blue
+Sara 90
+[ 1, 2, 3, 4, 5, 6 ]
+{ theme: 'dark', fontSize: 18 }
+10
+Ali [ 'Sara', 'Zain' ]
+coder123
+undefined
+hi
+undefined
+10
+0
+The Keyboard costs $45
+Hello,
+This is a multi-line message.
+Bye!
+25
+5
+Welcome, Guest!
+Welcome, Ali!
+Custom iterator output:
+1
+2
+3
+4
+5
+{ value: 1, done: false }
+{ value: 2, done: false }
+
+Generator step-by-step:
+{ value: 1, done: false }
+{ value: 2, done: false }
+{ value: 3, done: false }
+{ value: undefined, done: true }
+
+Generator used in for...of:
+1
+2
+3
+4
+5
+add(5, 3) = 8
+subtract(5, 3) = 2
+multiply(5, 3) = 15
+divide(6, 3) = 2
+pi = 3.14159
+area of circle with radius 4 = 50.26544
+Caught error: Cannot divide by zero
 ```
 
-Equivalent in CommonJS (just for comparison, not used here):
+## Acceptance Criteria Checklist
 
-```js
-// math.js
-function add(a, b) {
-  return a + b;
-}
-module.exports = { add };
+- [x] Prototype chain
+- [x] ES6+ syntax
+- [x] Iterators
+- [x] Generators
+- [x] ES Modules vs CommonJS
+- [x] Annotated exercises
 
-// app.js
-const { add } = require("./math");
-console.log(add(2, 3)); // 5
-```
+## Future Improvements
 
-This project uses ES Modules (`"type": "module"` in `package.json`) since that's the modern standard going forward.
+1. Add more focused mini exercises for each topic.
+2. Add README links to line numbers in the source files for faster navigation.
+3. Expand the iterator example to include a reversed or stepped range.
+4. Add a second math module example that imports and exports objects, not just functions.
+5. Add a simple CI workflow that runs `npm test` and `npm run check` on every push.
 
-The repository also includes `tests/` with Node.js test cases that double as annotated exercises for the core examples.
+## License
 
----
-
-## Checklist - acceptance criteria
-
-- [x] Explained the JavaScript prototype chain (README + `prototypes.js`)
-- [x] Destructuring demonstrated (`modern-syntax.js`)
-- [x] Spread operator demonstrated (`modern-syntax.js`)
-- [x] Rest parameters demonstrated (`modern-syntax.js`)
-- [x] Optional chaining demonstrated (`modern-syntax.js`)
-- [x] Iterators demonstrated (`iterators-generators.js`)
-- [x] Generators demonstrated (`iterators-generators.js`)
-- [x] ES Modules vs CommonJS explained (README)
-- [x] Automated tests added (`tests/`)
+MIT.

@@ -1,5 +1,4 @@
 // modern-syntax.js
-// Playing around with ES6+ syntax so I actually remember how it works.
 // Run this file with: node modern-syntax.js
 
 import { pathToFileURL } from "node:url";
@@ -11,8 +10,7 @@ function isDirectExecution() {
 // ---------------------------------------------------------
 // 1. Object destructuring
 // ---------------------------------------------------------
-// Instead of writing user.name, user.age over and over, pull the values
-// straight out into variables.
+// Pull values out of an object into local variables.
 export function pickUserFields(user) {
   const { name, age } = user;
   return { name, age };
@@ -49,12 +47,12 @@ export function pickStudentDetails(student) {
 // ---------------------------------------------------------
 // 4. Spread operator
 // ---------------------------------------------------------
-// Spread "expands" an array/object into individual elements.
+// Spread copies values into a new array.
 export function combineArrays(nums1, nums2) {
   return [...nums1, ...nums2];
 }
 
-// Works for objects too - great for making a copy with overrides
+// It also works for objects.
 export function mergeSettings(baseSettings, customSettings) {
   return { ...baseSettings, ...customSettings };
 }
@@ -62,13 +60,12 @@ export function mergeSettings(baseSettings, customSettings) {
 // ---------------------------------------------------------
 // 5. Rest parameters
 // ---------------------------------------------------------
-// Rest looks identical to spread (...) but it's used the OPPOSITE way:
-// it collects multiple arguments INTO an array instead of expanding one.
+// Rest collects extra arguments into an array.
 export function sumNumbers(...allNumbers) {
   return allNumbers.reduce((total, n) => total + n, 0);
 }
 
-// Rest can also grab "the rest" of destructured items
+// Rest can also collect the remaining array items.
 export function splitWinner(names) {
   const [winner, ...others] = names;
   return { winner, others };
@@ -77,9 +74,7 @@ export function splitWinner(names) {
 // ---------------------------------------------------------
 // 6. Optional chaining (?.)
 // ---------------------------------------------------------
-// Without this, trying to read a nested property that doesn't exist
-// would throw an error ("Cannot read property of undefined").
-// ?. just returns undefined instead of crashing.
+// Optional chaining returns undefined instead of throwing.
 export function readUsername(account) {
   return account.profile?.username;
 }
@@ -88,7 +83,7 @@ export function readTheme(account) {
   return account.settings?.theme;
 }
 
-// Also works for calling functions that might not exist
+// It also works for optional function calls.
 export function callMaybe(fn) {
   return fn?.();
 }
@@ -96,8 +91,7 @@ export function callMaybe(fn) {
 // ---------------------------------------------------------
 // 7. Nullish coalescing (??)
 // ---------------------------------------------------------
-// Similar to ||, but ?? ONLY falls back when the value is null or
-// undefined - not for other falsy values like 0 or "".
+// Nullish coalescing only falls back for null or undefined.
 export function coalesceVotes(votes) {
   return {
     orValue: votes || 10,
@@ -108,7 +102,7 @@ export function coalesceVotes(votes) {
 // ---------------------------------------------------------
 // 8. Template literals
 // ---------------------------------------------------------
-// Backticks let you embed variables directly in a string with ${}
+// Template literals let you put values directly in a string.
 export function formatProductPrice(productName, price) {
   return `The ${productName} costs $${price}`;
 }
@@ -162,21 +156,16 @@ This is a multi-line message.
 Bye!`;
   console.log(message);
 
-  // ---------------------------------------------------------
   // 9. Arrow functions
-  // ---------------------------------------------------------
-  // Shorter syntax, and they don't rebind `this` (they inherit it from
-  // wherever they were defined).
+  // Shorter syntax for small functions.
   const square = (x) => x * x;
   const add = (a, b) => a + b;
 
   console.log(square(5));
   console.log(add(2, 3));
 
-  // ---------------------------------------------------------
   // 10. Default parameters
-  // ---------------------------------------------------------
-  // If no argument (or undefined) is passed in, fall back to a default value.
+  // Use the default when no value is passed.
   console.log(formatGreeting());
   console.log(formatGreeting("Ali"));
 }

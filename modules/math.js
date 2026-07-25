@@ -1,6 +1,5 @@
 // modules/math.js
-// A small math helper module, written using ES Module syntax (export/import)
-// instead of CommonJS (module.exports/require).
+// Small math helpers exported with ES Modules.
 
 export const pi = 3.14159;
 
